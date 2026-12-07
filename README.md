@@ -38,7 +38,7 @@ All scores are standardized against the previous 250 trading days.
 
 - **Source:** Yahoo Finance via the `yfinance` library (ticker suffix `.JK`); daily Open, High, Low, Close, Volume.
 - **Stock universe for controls:** the IDX stock list (`daftar_saham.xlsx`, column `Kode`), downloaded from idx.co.id → Data Pasar → Data Saham → Daftar Saham in November 2026.
-- **Labels:** manipulation periods stated in OJK sanction announcements (January–November 2026); see `cases.csv`. KIOS and IMPC were stated by month only, so whole months are used. AYLS and DSSA have several windows, and the label is their union. FILM has two separate episodes (FILM-21, FILM-23).
+- **Labels:** manipulation periods stated in official OJK documents (January–November 2026): press releases SP 38, SP 196 and SP 217, and the *Rincian Sanksi* attachments on OJK's capital-market enforcement transparency page (31 October 2026); see `cases.csv` for the document behind each episode. KIOS and IMPC were stated by month only, so whole months are used. AYLS and DSSA have several windows, and the label is their union. FILM has two separate episodes (FILM-21, FILM-23).
 - **Controls:** same Yahoo Finance sector, closest mean log traded value over the 250 trading days before the first window, at least 90% data coverage, and not itself in an OJK trading sanction.
 - **Evaluation window:** 365 calendar days before the first manipulation window to 180 days after the last one.
 - **Zero-volume days** are kept (volume enters as log(1 + V)).
@@ -68,7 +68,7 @@ All scores are standardized against the previous 250 trading days.
 | z-score history | previous 250 trading days (min. 150) |
 | Controls per case | 5 |
 | Alarm threshold | 99th percentile of control scores before the manipulation period |
-| Tests | one-sided Wilcoxon signed-rank (AUC > 0.5, rank > 0.5); paired Wilcoxon (wavelet vs rule); Bonferroni level 0.05/7 |
+| Tests | one-sided Wilcoxon signed-rank (AUC > 0.5, rank > 0.5); paired Wilcoxon (wavelet vs rule); Bonferroni within each test family: 0.05/7 for the AUC and rank tests, 0.05/12 for the paired comparisons |
 
 ## Usage instructions
 
@@ -81,8 +81,8 @@ All scores are standardized against the previous 250 trading days.
 **Local Python**
 
 ```bash
-git clone <repository-URL>
-cd <repository-folder>
+git clone https://github.com/suryopratomoanggit-sudo/idx-manipulation-wavelet
+cd idx-manipulation-wavelet
 pip install -r requirements.txt
 unzip data_manip.zip
 jupyter notebook Manipulation_detection_notebook.ipynb
@@ -106,11 +106,13 @@ Python 3.10 or later; numpy, pandas, matplotlib, PyWavelets, scikit-learn, SciPy
 
 ## Citation
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.23974810
+
 > Suryopratomo A. Do wavelet features help detect stock price manipulation? Evidence from enforcement cases on the Indonesia Stock Exchange. *Scientific Journal of Informatics* (submitted).
 
 ## License
 
-Code: MIT License (see `LICENSE`). Price data originate from Yahoo Finance and are provided for research reproducibility only; they remain subject to Yahoo's terms of use. Labels are taken from public OJK announcements.
+Code: MIT License (see `LICENSE`). Price data originate from Yahoo Finance and are provided for research reproducibility only; they remain subject to Yahoo's terms of use. Labels are taken from public OJK documents.
 
 ## Contact
 
