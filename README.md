@@ -106,7 +106,7 @@ Python 3.10 or later; numpy, pandas, matplotlib, PyWavelets, scikit-learn, SciPy
 
 ## Citation
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.23974810
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24925735
 
 > Suryopratomo A. Do wavelet features help detect stock price manipulation? Evidence from enforcement cases on the Indonesia Stock Exchange. *Scientific Journal of Informatics* (submitted).
 
